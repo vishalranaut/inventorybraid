@@ -1,0 +1,15 @@
+{
+  "stock": 2,
+  "at": 5,
+  "events": [
+    {
+      "id": "one",
+      "order": "a",
+      "action": "HOLD",
+      "time": 1,
+      "generation": 1,
+      "qty": 2,
+      "ttl": 4
+    }
+  ]
+}
