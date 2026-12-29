@@ -41,4 +41,13 @@ class EngineTest {
     assertEquals(List.of("d"), result.rejected());
     assertEquals(1, engine.evaluate(new Engine.Request(1, 9, List.of(h, c, h2))).available());
   }
+
+  @Test
+  void rejectBlankOrderKeysBeforeReservingStock() {
+    for (String order : List.of("", " ", "  ")) {
+      var hold = new Engine.Event("request", order, "HOLD", 0, 1, 1, 5);
+      var request = new Engine.Request(1, 0, List.of(hold));
+      assertThrows(IllegalArgumentException.class, () -> engine.evaluate(request));
+    }
+  }
 }

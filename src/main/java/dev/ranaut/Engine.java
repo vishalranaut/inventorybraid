@@ -50,6 +50,7 @@ public class Engine {
                 && e.id != null
                 && !e.id.isBlank()
                 && e.order != null
+                && !e.order.isBlank()
                 && e.action != null
                 && e.generation > 0);
         Event before = log.putIfAbsent(e.id, e);
